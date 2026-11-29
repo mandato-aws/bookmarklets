@@ -11,6 +11,9 @@ Each list item started with a minus (-) character. Tabs may be used to indent th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres (somewhat) to [Semantic Versioning](VERSIONING.md).
 
+## [Unreleased]
+TBD
+
 ## [1.1.0] - 2026-11-29
 GitHub New Release Bookmarklet added
 

@@ -21,7 +21,7 @@ For every `*.src.js` it strips comments, joins the lines and writes `<name>.book
 
 - Each bookmarklet folder has a README with how it works, the bookmarklet code and installation steps.
 - Add new bookmarklets to the table in the root README.
-- Every change gets an entry in [CHANGELOG.md](CHANGELOG.md), following the format described at the top of that file (newest version first, `## [x.y.z] - YYYY-MM-DD`, `-` list items).
+- Every change gets an entry in [CHANGELOG.md](CHANGELOG.md), following the format described at the top of that file (newest version first, `## [x.y.z] - YYYY-MM-DD`, `-` list items). See the Changelog section below for when entries are added and released.
 - The GitHub bookmarklet has only been tested by hand on the live page and matches elements by visible text, so note possible selector breakage when GitHub's markup changes.
 
 ## Pull request reviews
@@ -31,3 +31,13 @@ Whenever a pull request is opened against this repo in a Claude Code session, su
 When a reviewer including GitHub Copilot leaves comments on a PR, do not push fixes for them automatically. Instead, list each comment in the conversation - what it flagged and the specific change it suggests - along with a recommended option (apply as-is, apply with a modification, or skip and why), and wait for the user to decide before pushing anything.
 
 When you fix something a reviewer or review bot flagged (once the user has approved the fix), reply on that review thread saying what you changed and in which commit, then mark the thread resolved (resolve_review_thread).
+
+## Changelog
+
+- Record every notable change in `CHANGELOG.md` in the same commit as the change.
+- While working on a new version, add entries under `## [Unreleased]` (replace the `TBD` placeholder
+  when adding the first entry).
+- When a pull request is created, release the unreleased entries: add a new version heading
+  `## [x.y.z] - YYYY-MM-DD` above the previous version, move the entries under it, and reset
+  `## [Unreleased]` to `TBD`.
+- Increment the 3rd number of the version for each PR, unless told to increment the 1st or 2nd number
