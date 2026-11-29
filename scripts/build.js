@@ -44,6 +44,7 @@ function stripComments(src) {
     if (lastSignificant === '') return true;
     if (KEYWORDS_BEFORE_REGEX.has(lastSignificant)) return true;
     // After an identifier, number, string, ')' or ']' a slash is division; after other punctuation it starts a regex.
+    if (lastSignificant === '++' || lastSignificant === '--') return false;
     return !/^[\w$)\]'"`]/.test(lastSignificant);
   };
 
@@ -96,7 +97,16 @@ function stripComments(src) {
       i = j;
       continue;
     }
-    if (!/\s/.test(c)) lastSignificant = c;
+    if (!/\s/.test(c)) {
+      // "++" and "--" end a value (x++ / 2), so keep them as one token.
+      if ((c === '+' || c === '-') && next === c) {
+        out += c + c;
+        lastSignificant = c + c;
+        i += 2;
+        continue;
+      }
+      lastSignificant = c;
+    }
     out += c;
     i++;
   }

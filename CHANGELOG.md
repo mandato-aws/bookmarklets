@@ -12,7 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres (somewhat) to [Semantic Versioning](VERSIONING.md).
 
 ## [Unreleased]
-TBD
+- GitHub New Release bookmarklet now stops with an alert, without publishing, when the tag picker, tag field or title field cannot be found
+- `scripts/build.js` no longer mistakes a division after `++` or `--` for a regular expression
+- Fixed the "Bookmarklets" typo in the S3 Downloader readme breadcrumb
 
 ## [1.1.0] - 2026-11-29
 GitHub New Release Bookmarklet added

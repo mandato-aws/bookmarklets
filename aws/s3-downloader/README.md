@@ -1,4 +1,4 @@
-&#8678; [AWS Console Bookmarkets](/README.md)
+&#8678; [AWS Console Bookmarklets](/README.md)
 
 # S3 Downloader
 The S3 Downloader automates the downloading of files in the AWS S3 Console.

@@ -18,6 +18,11 @@
     el.dispatchEvent(new Event('change', { bubbles: true }));
   };
   const visible = (el) => !!el && el.offsetParent !== null;
+  /* Stop before publishing: a missing tag or title must never end in a published release. */
+  const abort = (message) => {
+    console.warn('Release bookmarklet: ' + message);
+    alert('Release bookmarklet stopped, nothing was published.\n\n' + message + '\n\nGitHub\'s page may have changed; the script may need updating.');
+  };
   const byText = (selector, re) =>
     [...document.querySelectorAll(selector)].find((el) => visible(el) && re.test(el.textContent));
 
@@ -94,19 +99,27 @@
             f.dispatchEvent(new KeyboardEvent(type, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }))
           );
         }
-        await waitFor(() => !dialogInput());
+        if (!(await waitFor(() => !dialogInput(), 3000))) {
+          abort('the tag dialog did not close, so the tag was not created.');
+          return;
+        }
       } else {
-        console.warn('Release bookmarklet: could not find the tag name field.');
+        abort('could not find the tag name field.');
+        return;
       }
     } else {
-      console.warn('Release bookmarklet: could not find the tag picker.');
+      abort('could not find the tag picker.');
+      return;
     }
   }
 
   /* Release title. */
   const title = document.querySelector('input[name="release[name]"]');
-  if (title) setValue(title, releaseTitle);
-  else console.warn('Release bookmarklet: could not find the title field.');
+  if (!title) {
+    abort('could not find the title field.');
+    return;
+  }
+  setValue(title, releaseTitle);
 
   /* Publish. */
   if (PUBLISH !== 'never') {
