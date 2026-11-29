@@ -4,7 +4,17 @@ The bookmarklets available here are intended to further enhance the Web Console 
 
 ## List of Bookmarklets
 
-- [S3 Downloader](/s3-downloader/README.md)
+| Bookmarklet | Site | Description |
+| --- | --- | --- |
+| [S3 Downloader](/aws/s3-downloader/README.md) | AWS Console (S3) | Downloads multiple files from a bucket's object list. |
+| [GitHub New Release](/github/new-release/README.md) | GitHub | Fills in the tag and title on the New release page from a version number and publishes after confirmation. |
+
+## Building
+Bookmarklets with a readable `*.src.js` source are compiled to a one-line `javascript:` version with:
+
+```
+node scripts/build.js
+```
 
 ## Changelog
 See the [Changelog](CHANGELOG.md) for a full history.
