@@ -11,6 +11,19 @@ Each list item started with a minus (-) character. Tabs may be used to indent th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres (somewhat) to [Semantic Versioning](VERSIONING.md).
 
+## [Unreleased]
+- GitHub New Release bookmarklet now stops with an alert, without publishing, when the tag picker, tag field or title field cannot be found
+- `scripts/build.js` no longer mistakes a division after `++` or `--` for a regular expression
+- Fixed the "Bookmarklets" typo in the S3 Downloader readme breadcrumb
+
+## [1.1.0] - 2026-12-07
+GitHub New Release Bookmarklet added
+
+- Added the GitHub New Release bookmarklet in `github/new-release/` with readme. It has only been tested by hand and matches the tag picker by visible text, so it may need selector updates if GitHub changes its markup
+- Added `scripts/build.js` which writes a one-line `javascript:` version next to each `*.src.js` file
+- Moved `s3-downloader/` to `aws/s3-downloader/` and left a stub readme at the old path
+- Updated the root readme with a table of all bookmarklets
+
 ## [1.0.1] - 2025-03-06
 S3 Download Bookmarklet updated
 
