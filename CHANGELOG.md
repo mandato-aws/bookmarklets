@@ -16,7 +16,7 @@ and this project adheres (somewhat) to [Semantic Versioning](VERSIONING.md).
 - `scripts/build.js` no longer mistakes a division after `++` or `--` for a regular expression
 - Fixed the "Bookmarklets" typo in the S3 Downloader readme breadcrumb
 
-## [1.1.0] - 2026-11-29
+## [1.1.0] - 2026-12-07
 GitHub New Release Bookmarklet added
 
 - Added the GitHub New Release bookmarklet in `github/new-release/` with readme. It has only been tested by hand and matches the tag picker by visible text, so it may need selector updates if GitHub changes its markup
